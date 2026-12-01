@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api';
-import ProductCard from './ProductCard';
+import siteConfig from '../site.config';
+import ProductCard, { whatsappLink } from './ProductCard';
 
 // Each size is its own DB row; rows with the same name share one card, cheapest size first
 function groupByName(products) {
@@ -13,7 +14,7 @@ function groupByName(products) {
   return [...groups.values()].map((g) => g.sort((a, b) => a.price - b.price));
 }
 
-export default function Products({ cart, onAdd, maxQty }) {
+export default function Products({ settings, cart, onAdd, maxQty }) {
   const [products, setProducts] = useState(null);
   const [error, setError] = useState('');
 
@@ -28,6 +29,15 @@ export default function Products({ cart, onAdd, maxQty }) {
           <span className="kicker">Fresh from our dairy</span>
           <h2>Our Products</h2>
           <span className="ornament" aria-hidden="true"><i /></span>
+          {settings?.whatsappNumber && (
+            <p className="bulk-note">
+              Need a bulk order?{' '}
+              <a target="_blank" rel="noopener noreferrer"
+                 href={whatsappLink(settings.whatsappNumber, `Hello ${siteConfig.businessName}! I would like to place a bulk order.`)}>
+                Message us on WhatsApp
+              </a>
+            </p>
+          )}
         </div>
         {error && <p className="error empty">{error}</p>}
         {!error && products === null && (

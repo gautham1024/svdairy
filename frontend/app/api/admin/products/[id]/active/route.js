@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/server/db';
+import { refreshProducts } from '@/lib/server/cache';
 import { adminOnly, fail, readJson } from '@/lib/server/http';
 
 export const PATCH = adminOnly(async (req, { params }) => {
@@ -6,5 +7,7 @@ export const PATCH = adminOnly(async (req, { params }) => {
   const { isActive } = await readJson(req);
   if (typeof isActive !== 'boolean') return fail('isActive must be true or false');
   if (!Number.isInteger(id)) return fail('Product not found', 404);
-  return Response.json(await prisma.product.update({ where: { id }, data: { isActive } }));
+  const product = await prisma.product.update({ where: { id }, data: { isActive } });
+  refreshProducts();
+  return Response.json(product);
 });

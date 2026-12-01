@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/server/db';
+import { refreshSettings } from '@/lib/server/cache';
 import { adminOnly, fail, readJson } from '@/lib/server/http';
 
 export const PUT = adminOnly(async (req) => {
@@ -18,5 +19,7 @@ export const PUT = adminOnly(async (req) => {
   if (!Number.isInteger(data.maxCartQty) || data.maxCartQty < 1 || data.maxCartQty > 99) {
     return fail('Max quantity must be a whole number from 1 to 99');
   }
-  return Response.json(await prisma.settings.update({ where: { id: 1 }, data }));
+  const settings = await prisma.settings.update({ where: { id: 1 }, data });
+  refreshSettings();
+  return Response.json(settings);
 });

@@ -5,6 +5,7 @@ export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: `${siteConfig.businessName} | Fresh Milk & Dairy Products`,
   description: siteConfig.tagline,
+  formatDetection: { telephone: false }, // phones would turn the plain-text numbers into call links
   openGraph: {
     title: siteConfig.businessName,
     description: siteConfig.tagline,

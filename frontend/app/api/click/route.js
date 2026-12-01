@@ -1,4 +1,5 @@
-import { prisma, ensureSetup } from '@/lib/server/db';
+import { prisma } from '@/lib/server/db';
+import { getSettings } from '@/lib/server/cache';
 import { handle, fail, readJson } from '@/lib/server/http';
 
 // Called when a visitor taps "Order on WhatsApp" in the cart. Fire-and-forget from the frontend.
@@ -6,8 +7,7 @@ export const POST = handle(async (req) => {
   const { items, address, latitude, longitude } = await readJson(req);
   const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
   if (!Array.isArray(items) || items.length === 0 || items.length > 50) return fail('items required');
-  await ensureSetup();
-  const { maxCartQty } = await prisma.settings.findUnique({ where: { id: 1 } });
+  const { maxCartQty } = await getSettings();
   const rows = items.map((i) => ({
     productId: Number.isInteger(i?.productId) ? i.productId : null,
     productName: String(i?.productName ?? '').slice(0, 200),

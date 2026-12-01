@@ -6,7 +6,7 @@ import { getSocials } from './Socials';
 export default function Contact({ settings }) {
   const s = settings || {};
   const socials = getSocials(s);
-  const telHref = s.phone ? `tel:${String(s.phone).replace(/[^\d+]/g, '')}` : '';
+  const phones = String(s.phone || '').split(',').map((p) => p.trim()).filter(Boolean);
   const mapsHref = s.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}` : '';
   return (
     <section id="contact" className="section">
@@ -27,10 +27,10 @@ export default function Contact({ settings }) {
                 </div>
               </div>
             )}
-            {s.phone && (
+            {phones.length > 0 && (
               <div className="contact-item">
                 <span className="trust-icon" aria-hidden="true">📞</span>
-                <div><strong>Phone</strong><a href={telHref}>{s.phone}</a></div>
+                <div><strong>Phone</strong>{phones.map((p, i) => <div key={i}>{p}</div>)}</div>
               </div>
             )}
             {s.hours && (

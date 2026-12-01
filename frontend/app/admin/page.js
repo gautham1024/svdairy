@@ -295,7 +295,7 @@ function EditProductForm({ product, onDone, onCancel }) {
 
 const FIELDS = [
   ['whatsappNumber', 'WhatsApp number (with country code, e.g. 919XXXXXXXXX)'],
-  ['phone', 'Phone number'],
+  ['phone', 'Phone numbers (separate with commas)'],
   ['address', 'Address'],
   ['hours', 'Operating hours, e.g. Mon–Sun: 6:00 AM – 8:00 PM (leave blank to hide)'],
   ['fssaiNumber', 'FSSAI number (leave blank to hide)'],

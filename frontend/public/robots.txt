@@ -1,0 +1,5 @@
+User-agent: *
+# Keep /api/ crawlable: Google needs it to render the products
+Disallow: /admin
+
+Sitemap: https://srivenkateshwaradairy.com/sitemap.xml

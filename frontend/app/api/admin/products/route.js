@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/server/db';
+import { refreshProducts } from '@/lib/server/cache';
 import { uploadBuffer } from '@/lib/server/objectStorage';
 import { adminOnly, fail } from '@/lib/server/http';
 import { readForm, readImage, fileBuffer } from '@/lib/server/image';
@@ -25,5 +26,6 @@ export const POST = adminOnly(async (req) => {
   const { count } = await prisma.product.createMany({
     data: variants.map((v) => ({ name, description, ...v, imageUrl: img.url, imageId: img.key })),
   });
+  refreshProducts();
   return Response.json({ count }, { status: 201 });
 });
