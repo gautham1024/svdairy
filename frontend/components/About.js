@@ -160,7 +160,7 @@ export default function About({ settings }) {
   return (
     <section id="about" aria-label="About us" ref={sectionRef} className={hasVideo ? 'about has-video' : 'about'}>
       <div className="about-stage" aria-hidden="true">
-        <video ref={videoRef} className="about-video" muted playsInline preload="none" tabIndex={-1} />
+        <video ref={videoRef} className="about-video" muted playsInline disablePictureInPicture disableRemotePlayback preload="none" tabIndex={-1} />
       </div>
       <svg className="pour" aria-hidden="true">
         <path className="pour-shadow" />

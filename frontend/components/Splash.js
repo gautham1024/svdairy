@@ -29,7 +29,6 @@ function spring(t, w = 14, z = 0.6) {
 
 export default function Splash() {
   const rootRef = useRef(null);
-  const exitRef = useRef(null);
   const [phase, setPhase] = useState('play'); // play → out → gone
 
   useEffect(() => {
@@ -76,7 +75,6 @@ export default function Splash() {
       else raf = requestAnimationFrame(tick);
     }
 
-    exitRef.current = exit;
     const onKey = (e) => { if (e.key === 'Escape') exit(); };
     window.addEventListener('keydown', onKey);
     // Don't hold the site hostage on a slow network: no decoded logo within 1.2s → straight to the exit
@@ -145,7 +143,6 @@ export default function Splash() {
           </g>
         </svg>
       </div>
-      <button type="button" className="splash-skip" onClick={() => exitRef.current?.()}>Skip intro</button>
       <svg className="splash-edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0,0 H1440 V40 C1200,100 960,90 720,50 C480,10 240,110 0,60 Z" />
       </svg>

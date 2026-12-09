@@ -7,9 +7,9 @@ const siteConfig = {
   tagline: 'Pure & fresh, from our farm to your home.', // [TBD]
   heroText: 'Fresh milk delivered every morning.',
   about: [
-    'A small family dairy, bringing milk straight from our farm to your home',
+    'A family dairy, bringing milk straight from our farm to your home',
     'No middlemen in between',
-    'Pure and natural: no adulteration, no added water, no preservatives, no chemicals',
+    'Pure and natural, just how it should be. No added water, preservatives, chemicals, or adulteration',
     'Our cows are cared for on our own farm and milked every morning',
     'Packed hygienically and delivered fresh to your doorstep, just the way it should be',
   ],

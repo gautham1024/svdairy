@@ -9,7 +9,8 @@ export default function Hero({ settings }) {
   return (
     <section id="home" className="hero">
       <div className="hero-media" aria-hidden="true">
-        <video className="hero-video" autoPlay loop muted playsInline preload="auto" poster="/videos/hero-poster.webp">
+        <video className="hero-video" autoPlay loop muted playsInline disablePictureInPicture disableRemotePlayback
+               preload="auto" poster="/videos/hero-poster.webp">
           <source src="/videos/hero-loop.webm" type="video/webm" />
           <source src="/videos/hero-loop.mp4" type="video/mp4" />
         </video>
