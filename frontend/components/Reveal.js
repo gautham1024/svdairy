@@ -1,7 +1,8 @@
 'use client';
 import { useEffect } from 'react';
 
-const SELECTOR = '.section-head, .card, .about-copy, .trust-item, .contact-item, .map';
+// About blocks are left out: the milk stream in About.js reveals those in step with the scroll
+const SELECTOR = '.section-head, .card, .contact-item, .map';
 
 // Fade-and-rise each matching element once, the first time it scrolls into view.
 // A MutationObserver picks up product cards that arrive after the API call.

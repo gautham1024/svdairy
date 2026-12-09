@@ -6,10 +6,13 @@ const siteConfig = {
   eyebrow: 'Pure · Fresh · Traditional',
   tagline: 'Pure & fresh, from our farm to your home.', // [TBD]
   heroText: 'Fresh milk delivered every morning.',
-  about:
-    'We are a small family dairy and we bring milk straight from our farm to your home. There are no middlemen in between. ' +
-    'Every drop is pure and natural, with no adulteration, no added water, no preservatives and no chemicals. ' +
-    'Our cows are cared for on our own farm, milked every morning and the milk is packed hygienically and delivered fresh to your doorstep, just the way it should be.',
+  about: [
+    'A small family dairy, bringing milk straight from our farm to your home',
+    'No middlemen in between',
+    'Pure and natural: no adulteration, no added water, no preservatives, no chemicals',
+    'Our cows are cared for on our own farm and milked every morning',
+    'Packed hygienically and delivered fresh to your doorstep, just the way it should be',
+  ],
   trustPoints: [
     { icon: '🥛', title: '100% pure', text: 'No adulteration, no preservatives, nothing added.' },
     { icon: '🌿', title: 'Hygienic', text: 'Clean handling from farm to doorstep.' },

@@ -9,6 +9,7 @@ import About from '../components/About';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 import Cart from '../components/Cart';
+import Splash from '../components/Splash';
 import { whatsappLink } from '../components/ProductCard';
 import { WhatsAppIcon } from '../components/Icons';
 import useReveal from '../components/Reveal';
@@ -43,6 +44,7 @@ export default function Home() {
 
   return (
     <>
+      <Splash />
       <Navbar />
       <main>
         <Hero settings={settings} />

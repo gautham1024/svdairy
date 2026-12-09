@@ -242,40 +242,61 @@ a { color: var(--green-700); }
 .empty { text-align: center; padding: 32px 20px; border: 2px dashed var(--line); border-radius: var(--radius); background: var(--cream); }
 
 /* ---------- About ---------- */
-.about-copy { text-align: center; }
-.about-copy h2 { margin-bottom: 14px; }
-.about-copy p { font-size: 17px; text-align: justify; }
 .fssai { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 14px; color: var(--green-800); font-weight: 500; }
 .fssai::before { content: '✔'; color: var(--green-600); }
-.trust { display: grid; gap: 16px; }
-.trust-item {
-  display: flex; gap: 16px; align-items: flex-start; background: #fff; border-radius: var(--radius); padding: 20px;
-  border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: opacity 0.7s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s;
-}
-.trust-item:hover { transform: translateX(6px); box-shadow: var(--shadow-md); }
 .trust-icon { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 24px;
   background: radial-gradient(circle at 30% 30%, #fff, var(--gold-100)); border: 2px solid var(--gold-400); }
-.trust-item h3 { font-size: 19px; margin-bottom: 2px; }
+.story-point { padding: 16px 20px; border-radius: var(--radius); font-size: 18px;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); }
 
 
-/* About: green like the hero, with a scroll-scrubbed video pinned behind the content.
+/* About: milk pours from a pitcher down the story and fills a glass (About.js drives it from scroll).
+   On a fast connection the scroll-scrubbed video fades in on a sticky stage behind it.
    overflow: clip (not hidden) so position: sticky still works. */
-.about { position: relative; overflow: clip; color: var(--cream); background: var(--green-950); }
+.about { --rail: 30px; --pw: 104px; position: relative; overflow: clip; color: var(--cream);
+  background: radial-gradient(900px 600px at 80% 20%, rgba(245, 197, 60, 0.08), transparent 60%), linear-gradient(180deg, var(--green-950), var(--green-900) 70%, var(--green-950)); }
 .about-stage { position: sticky; top: 68px; height: calc(100svh - 68px); margin-bottom: calc(68px - 100svh);
-  background: url('/videos/about-poster.webp') center / cover; }
+  opacity: 0; visibility: hidden; transition: opacity 1.2s var(--ease), visibility 1.2s; }
+.about.has-video .about-stage { opacity: 1; visibility: visible; }
 .about-video { width: 100%; height: 100%; object-fit: cover; display: block; transform: translateZ(0); }
 .about-stage::after { /* scrim like the hero's so copy stays crisp */
   content: ''; position: absolute; inset: 0;
   background:
     linear-gradient(180deg, rgba(8, 37, 16, 0.6) 0%, rgba(8, 37, 16, 0.4) 45%, rgba(8, 37, 16, 0.75) 100%),
     linear-gradient(90deg, rgba(8, 37, 16, 0.55), transparent 70%); }
-/* tall body = scroll distance for the scrub; content sits mid-way over the pinned video */
-.about-grid { display: grid; gap: 36px; align-items: center; position: relative; min-height: 180svh; padding-top: 72px; padding-bottom: 130px; }
-.about .about-copy h2 { color: #fff; }
-.about .about-copy p { color: rgba(255, 244, 216, 0.9); }
-.about .kicker { color: var(--gold-300); }
-.about .trust-item { background: rgba(255, 255, 255, 0.96); }
 .about .hero-wave { z-index: 1; }
+
+/* the stream: soft shadow, milk body, glossy highlight; all revealed with stroke-dashoffset */
+.pour { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; pointer-events: none; }
+.pour path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pour-shadow { stroke: rgba(4, 20, 9, 0.35); stroke-width: 14px; }
+.pour-stream { stroke: #f6f2e6; stroke-width: 9px; }
+.pour-gloss { stroke: #fff; stroke-width: 2.5px; transform: translateX(-2px); }
+.pour-head { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+.pour-head.on { opacity: 1; }
+.pour-head::before { content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #f3eee0 60%, #e2dbc6); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  animation: drip 0.8s ease-in-out infinite alternate; }
+
+.pour-story { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 16svh; padding: 170px 20px 170px calc(var(--rail) + 30px); }
+.pour-pitcher { position: absolute; top: 34px; left: calc(var(--rail) - var(--pw) * 12 / 140); width: var(--pw); height: auto; overflow: visible; }
+/* hidden until the stream reaches it, wiping open from the stream's side; .js so no-JS visitors still get the text */
+.js .about .pour-step { opacity: 0; transform: translateX(-18px); clip-path: inset(-20px calc(100% + 20px) -20px -20px round 20px);
+  transition: clip-path 0.9s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.5s var(--ease), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.js .about .pour-step.in { opacity: 1; transform: none; clip-path: inset(-20px -20px -20px -20px round 20px); }
+.pour-finale { align-self: center; display: grid; justify-items: center; gap: 18px; margin-top: 10svh; } /* room for the stream's swing off the mobile rail */
+.pour-finale .fssai { margin-top: 0; }
+
+.glass { width: 104px; height: auto; overflow: visible; }
+.glass-wave { animation: wave 2.2s linear infinite; }
+.glass-ripple, .glass-drop { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.glass.rippling .glass-ripple { animation: ripple 0.9s var(--ease) both; }
+.glass.rippling .glass-drop { animation: drop 0.75s cubic-bezier(0.25, 0.8, 0.4, 1) both; }
+.glass-drop:nth-of-type(1) { --dx: -14px; --dy: -26px; }
+.glass-drop:nth-of-type(2) { --dx: 3px; --dy: -34px; }
+.glass-drop:nth-of-type(3) { --dx: 15px; --dy: -22px; }
+.glass.rippling .glass-drop:nth-of-type(2) { animation-delay: 0.05s; }
+.glass.rippling .glass-drop:nth-of-type(3) { animation-delay: 0.1s; }
 
 /* ---------- Contact ---------- */
 .contact-grid { display: grid; gap: 28px; }
@@ -405,12 +426,42 @@ input[type='file'] { padding: 8px; background: var(--cream); border-style: dashe
 .pill.off { background: #f3e3df; color: #a32616; }
 .note { margin-top: 12px; font-weight: 500; }
 
+/* ---------- Splash (first load, once per session; Splash.js drives the logo) ----------
+   The head script in layout.js adds .js, plus .intro-off when the intro should not play.
+   .intro-done lands as the curtain starts lifting: scroll comes back and the hero entrance starts behind it. */
+.splash { display: none; }
+html.js:not(.intro-off) .splash {
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 100;
+  background: radial-gradient(70vmax 70vmax at 50% 45%, rgba(245, 197, 60, 0.13), transparent 60%), var(--green-950);
+  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+}
+html.js:not(.intro-off):not(.intro-done) { overflow: hidden; }
+html.js:not(.intro-off):not(.intro-done) :is(.hero-copy > *, .hero-art) { animation-play-state: paused; }
+.splash.out { transform: translateY(calc(-100% - 14vh)); }
+.splash-stage { position: relative; display: grid; place-items: center; transition: transform 0.45s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.3s; }
+.splash.out .splash-stage { transform: translateY(-10vh) scale(0.96); opacity: 0; }
+.splash .halo { width: min(520px, 112vw); }
+.splash-logo { position: relative; width: min(400px, 78vw); height: auto; overflow: visible; }
+.splash-hair { position: absolute; top: 0; left: 0; right: 0; height: 2px; transform: scaleX(0); transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--gold-600), var(--gold-300)); }
+.splash-skip { position: absolute; right: 20px; bottom: max(20px, env(safe-area-inset-bottom)); min-height: 44px; padding: 0 18px;
+  border: 1px solid rgba(248, 216, 106, 0.35); border-radius: 999px; background: none; cursor: pointer;
+  font: 500 12px var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 244, 216, 0.75);
+  opacity: 0; animation: rise 0.5s var(--ease) 0.5s forwards; transition: color 0.2s, border-color 0.2s; }
+.splash-skip:hover { color: var(--gold-300); border-color: var(--gold-300); }
+.splash-edge { position: absolute; top: calc(100% - 1px); left: 0; width: 100%; height: 14vh; display: block; }
+.splash-edge path { fill: var(--green-950); }
+
 /* ---------- Keyframes ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes shimmer { to { background-position: -300% 0; } }
+@keyframes drip { to { transform: scale(0.88, 1.16) translateY(2px); } }
+@keyframes wave { to { transform: translateX(-40px); } }
+@keyframes ripple { from { opacity: 0.9; transform: scale(0.2); } to { opacity: 0; transform: scale(1.7); } }
+@keyframes drop { 0% { opacity: 1; transform: none; } 55% { opacity: 1; transform: translate(calc(var(--dx) * 0.7), var(--dy)); } 100% { opacity: 0; transform: translate(var(--dx), 2px); } }
 @keyframes ping { 0% { transform: scale(1); opacity: 0.7; } 80%, 100% { transform: scale(1.7); opacity: 0; } }
 
 /* ---------- Responsive ---------- */
@@ -436,7 +487,15 @@ input[type='file'] { padding: 8px; background: var(--cream); border-style: dashe
 
   .grid { grid-template-columns: repeat(3, 1fr); }
 
-  .about-grid { grid-template-columns: 1fr 1fr; gap: 56px; }
+  .about { --rail: 50%; --pw: 128px; }
+  .pour-story { padding: 190px 20px; } /* top room so the first point sits below the pitcher, after the stream's first turn */
+  .pour-step[data-side='left'] { text-align: right; } /* text hugs the stream */
+  .pour-story .pour-step { width: calc(50% - 80px); max-width: 480px; }
+  .pour-step[data-side='left'] { align-self: flex-start; }
+  .pour-step[data-side='right'] { align-self: flex-end; }
+  .js .about .pour-step[data-side='left']:not(.in) { transform: translateX(18px); clip-path: inset(-20px -20px -20px calc(100% + 20px) round 20px); }
+  .glass { width: 124px; }
+  .pour-finale { margin-top: 0; }
   .contact-grid { grid-template-columns: 1fr 1.1fr; }
   .contact-grid.no-map { grid-template-columns: minmax(0, 640px); justify-content: center; }
   .wa-fab { right: 28px; bottom: 28px; }
@@ -449,7 +508,7 @@ input[type='file'] { padding: 8px; background: var(--cream); border-style: dashe
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .hero-copy > * { opacity: 1; }
-  .hero-video, .about-video { display: none; } /* poster background on .hero-media shows instead */
+  .hero-video { display: none; } /* poster background on .hero-media shows instead */
   .reveal { opacity: 1; transform: none; }
 }
 

@@ -16,6 +16,10 @@ export const metadata = {
 
 export const viewport = { themeColor: '#0d3318' };
 
+// Runs before first paint: .js gates the splash; .intro-off skips it (already seen this session, reduced motion,
+// storage blocked) and doubles as the failsafe that clears the splash if the app never hydrates.
+const introScript = `(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('svd-splash')||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro-off')}catch(e){d.classList.add('intro-off')}setTimeout(function(){d.classList.add('intro-off')},8000)})()`;
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
@@ -25,8 +29,10 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <link rel="preload" as="image" href="/logo.webp" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
